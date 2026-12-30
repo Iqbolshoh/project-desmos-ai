@@ -21,7 +21,7 @@ class AiTutorServiceProvider extends ServiceProvider
                 return new MockAiTutorService;
             }
 
-            return new ClaudeAiTutorService;
+            return new ClaudeAiTutorService(model: config('services.ai_tutor.model'));
         });
     }
 

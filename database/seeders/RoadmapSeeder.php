@@ -22,11 +22,17 @@ class RoadmapSeeder extends Seeder
                 'goal_score' => $goalScore,
                 'estimated_weeks' => rand(4, 12),
                 'daily_study_minutes' => rand(30, 90),
+                // Same shape RoadmapService::buildWeeklyPlan() writes: week, focus, tasks[].
                 'weekly_plan' => [
-                    ['week' => 1, 'topic' => 'Algebra Fundamentals Review', 'completed' => true],
-                    ['week' => 2, 'topic' => 'Linear Equations & Systems Practice', 'completed' => rand(0, 1) === 1],
-                    ['week' => 3, 'topic' => 'Geometry & Special Right Triangles', 'completed' => false],
-                    ['week' => 4, 'topic' => 'Full Length SAT Practice Test 1', 'completed' => false],
+                    $this->week(1, 'Algebra Fundamentals Review', [true, true, true]),
+                    $this->week(2, 'Linear Equations & Systems Practice', [true, rand(0, 1) === 1, false]),
+                    $this->week(3, 'Geometry & Special Right Triangles', [false, false, false]),
+                    $this->week(4, 'Full Length SAT Practice Test 1', [false, false, false]),
+                ],
+                // Same shape RoadmapService::buildMonthlyPlan() writes: month, goal, target_score.
+                'monthly_plan' => [
+                    ['month' => 1, 'goal' => 'Deep dive into Algebra and core skills', 'target_score' => min(800, (int) round(($currentScore + $goalScore) / 2))],
+                    ['month' => 2, 'goal' => 'Final comprehensive review and full mock practice tests', 'target_score' => min(800, $goalScore)],
                 ],
                 'completion_percent' => rand(10, 50),
                 'status' => 'active',
@@ -35,5 +41,17 @@ class RoadmapSeeder extends Seeder
         }
 
         $this->command?->info('✓ Roadmaps seeded in English.');
+    }
+
+    /** One week of the plan with its three standard tasks; $done marks each task completed or not. */
+    private function week(int $week, string $focus, array $done): array
+    {
+        $titles = ['Theory and key formulas review', 'Targeted practice problem set', 'Review mistakes using Desmos AI Tutor'];
+        $tasks = [];
+        foreach ($titles as $i => $title) {
+            $tasks[] = ['id' => 'w'.$week.'t'.($i + 1), 'title' => "{$focus}: {$title}", 'completed' => (bool) ($done[$i] ?? false)];
+        }
+
+        return ['week' => $week, 'focus' => $focus, 'tasks' => $tasks];
     }
 }

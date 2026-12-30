@@ -30,7 +30,8 @@ class ChatController extends Controller
             ['title' => 'New Chat Session']
         );
 
-        $messages = $thread->messages()->orderBy('created_at')->get();
+        // id breaks the tie: a question and its answer are often saved in the same second.
+        $messages = $thread->messages()->orderBy('created_at')->orderBy('id')->get();
 
         return view('chat.index', compact('thread', 'messages'));
     }
@@ -58,10 +59,15 @@ class ChatController extends Controller
         ]);
 
         // Get conversation history for context
+        // The LAST ten messages, oldest first: ascending with limit(10) sent the first ten
+        // of the thread instead, so a long chat lost its recent context.
         $history = $thread->messages()
-            ->orderBy('created_at')
+            ->orderByDesc('created_at')
+            ->orderByDesc('id')
             ->limit(10)
             ->get()
+            ->reverse()
+            ->values()
             ->map(fn ($msg) => ['role' => $msg->role, 'content' => $msg->message])
             ->toArray();
 

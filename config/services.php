@@ -45,6 +45,7 @@ return [
 
     'ai_tutor' => [
         'driver' => env('AI_TUTOR_DRIVER', 'claude'),
+        'model' => env('AI_TUTOR_MODEL', 'claude-sonnet-5-6'),
         'desmos_api_key' => env('DESMOS_API_KEY'),
         'anthropic_key' => env('ANTHROPIC_API_KEY'),
         'openai_api_key' => env('OPENAI_API_KEY'),

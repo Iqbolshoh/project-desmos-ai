@@ -19,7 +19,7 @@
                 </div>
             </div>
             <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/40 border border-[var(--gold-border)] text-xs font-mono text-[var(--gold)]">
-                <span class="w-2 h-2 rounded-full bg-[var(--teal)] animate-pulse"></span> Claude 3.5 Sonnet + Desmos 1.9
+                <span class="w-2 h-2 rounded-full bg-[var(--teal)] animate-pulse"></span> Claude Sonnet 5.6 + Desmos 1.9
             </div>
         </div>
     </div>

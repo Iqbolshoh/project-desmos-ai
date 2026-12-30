@@ -19,10 +19,11 @@ class ClaudeAiTutorService implements AiTutorServiceInterface
 
     protected string $model;
 
-    public function __construct(?string $apiKey = null, string $model = 'claude-3-5-sonnet-20241022')
+    public function __construct(?string $apiKey = null, ?string $model = null)
     {
         $this->apiKey = $apiKey ?? config('services.ai_tutor.anthropic_key', env('ANTHROPIC_API_KEY', ''));
-        $this->model = $model;
+        // claude-3-5-sonnet-20241022 was retired and every call to it failed; the model now comes from AI_TUTOR_MODEL.
+        $this->model = $model ?? config('services.ai_tutor.model', 'claude-sonnet-5-6');
     }
 
     public function solve(SolveRequestDTO $request): TutorResponseDTO

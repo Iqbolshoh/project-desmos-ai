@@ -30,7 +30,7 @@ class DiagnosticResultSeeder extends Seeder
                         'functions' => ['correct' => rand(1, 5), 'total' => 5],
                         'statistics' => ['correct' => rand(1, 5), 'total' => 5],
                     ],
-                    'weakness_summary' => "Sizning eng zaif nuqtangiz - Geometry. Shu yo'nalishda ko'proq mashq qilishingiz tavsiya etiladi.",
+                    'weakness_summary' => "Your weakest area is Geometry. More practice in this domain is recommended.",
                     'completed_at' => now()->subDays(rand(1, 30)),
                 ]);
             }

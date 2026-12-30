@@ -20,7 +20,7 @@ class AiTutorSessionSeeder extends Seeder
                 'input_text' => 'Kvadrat tenglamani yeching: x^2 - 4 = 0',
                 'ai_response' => [
                     'finalAnswer' => 'x = 2 yoki x = -2',
-                    'explanation' => 'Tenglamani yechish uchun har ikki tomondan ildiz olinadi.',
+                    'explanation' => 'To solve the equation, take the square root of both sides.',
                     'steps' => [
                         [
                             'stepNumber' => 1,

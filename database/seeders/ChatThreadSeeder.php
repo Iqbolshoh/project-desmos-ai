@@ -16,19 +16,19 @@ class ChatThreadSeeder extends Seeder
         foreach ($users as $user) {
             $thread = ChatThread::create([
                 'user_id' => $user->id,
-                'title' => 'Trigonometriya haqida suhbat',
+                'title' => 'A chat about trigonometry',
             ]);
 
             ChatMessage::create([
                 'chat_thread_id' => $thread->id,
                 'role' => 'user',
-                'message' => 'Sinus va kosinus farqini tushuntirib bera olasizmi?',
+                'message' => 'Can you explain the difference between sine and cosine?',
             ]);
 
             ChatMessage::create([
                 'chat_thread_id' => $thread->id,
                 'role' => 'assistant',
-                'message' => 'Albatta! To\'g\'ri burchakli uchburchakda sinus - qarama-qarshi katetning gipotenuzaga nisbati. Kosinus esa yopishgan katetning gipotenuzaga nisbati hisoblanadi.',
+                'message' => 'Of course! In a right triangle, sine is the ratio of the opposite side to the hypotenuse, and cosine is the ratio of the adjacent side to the hypotenuse. On the Desmos calculator, try graphing y = sin(x) and y = cos(x) to see that cosine is sine shifted by 90°.',
             ]);
         }
 
