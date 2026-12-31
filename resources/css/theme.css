@@ -1,6 +1,6 @@
 /* =================================================================
-   THEME — Barcha ranglar shu yerda. Yangi loyihada faqat
-   shu faylni o'zgartiring, butun tizim rangga muvofiq o'zgaradi.
+   THEME — every colour lives here. To restyle the app, change
+   only this file and the whole interface follows.
    ================================================================= */
 
 /* ── Dark Mode (default) ── */
@@ -20,7 +20,7 @@
     --text-secondary: #94a3b8;
     --text-muted:     #475569;
 
-    /* Accent — asosiy rang (hozir: ko'k) */
+    /* Accent — main brand colour (currently blue) */
     --accent:        #3b82f6;
     --accent-hover:  #60a5fa;
     --accent-deep:   #2563eb;
@@ -34,7 +34,7 @@
     --warning: #f59e0b;
     --info:    #06b6d4;
 
-    /* Gold — premium aksent (landing page va gamifikatsiya uchun) */
+    /* Gold — premium accent (landing page and gamification) */
     --gold:        #d4af37;
     --gold-hover:  #e5c158;
     --gold-deep:   #b8932c;
@@ -71,7 +71,7 @@ html.light {
     --text-secondary: #334155;
     --text-muted:     #94a3b8;
 
-    /* Accent — yorug' fon uchun biroz to'qroq */
+    /* Accent — slightly darker for the light background */
     --accent:        #2563eb;
     --accent-hover:  #3b82f6;
     --accent-deep:   #1d4ed8;
@@ -80,7 +80,7 @@ html.light {
     --accent-border: rgba(37, 99, 235, 0.20);
     --accent-glow:   rgba(37, 99, 235, 0.22);
 
-    /* Gold — yorug' fon uchun biroz to'qroq */
+    /* Gold — slightly darker for the light background */
     --gold:        #b8860b;
     --gold-hover:  #d4af37;
     --gold-deep:   #9a6f08;

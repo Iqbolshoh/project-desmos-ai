@@ -113,7 +113,7 @@ class ClaudeAiTutorService implements AiTutorServiceInterface
 
         $messages[] = [
             'role' => 'user',
-            'content' => "Sen SAT Math bo'yicha yordamchi o'qituvchisan. O'quvchining savoliga qisqa, tushunarli va o'zbek tilida javob ber: ".$request->message,
+            'content' => "You are a helpful SAT Math tutor. Answer the student's question briefly and clearly, in Uzbek, using the new Latin alphabet (ö, ğ, ş, ç): ".$request->message,
         ];
 
         try {
@@ -142,24 +142,25 @@ class ClaudeAiTutorService implements AiTutorServiceInterface
     protected function buildPrompt(string $text, bool $hasImage): string
     {
         $base = $hasImage
-            ? 'Rasmda berilgan matematik masalani aniqla va yech.'
-            : "Quyidagi masalani yech: \"{$text}\"";
+            ? 'Identify and solve the math problem shown in the image.'
+            : "Solve the following problem: \"{$text}\"";
 
         return <<<PROMPT
-Sen SAT Math bo'yicha tajribali o'qituvchi va Desmos grafik kalkulyatori bo'yicha mutaxassissan. {$base}
-Faqat quyidagi JSON formatida javob ber, hech qanday qo'shimcha matn yoki markdown belgilarisiz:
+You are an experienced SAT Math teacher and an expert in the Desmos graphing calculator. {$base}
+Reply ONLY with JSON in the format below, with no extra text or markdown:
 {
-  "problem": "aniqlangan masala matni",
+  "problem": "the recognised problem text",
   "expressions": [
-    {"text": "Desmosga aynan shu ko'rinishda yoziladigan ifoda (masalan: y = 2x + 3 yoki (x-2)^2 + (y+1)^2 = 16)", "note": "bu ifoda nimani anglatishi haqidagi qisqa izoh"}
+    {"text": "an expression typed into Desmos exactly like this (e.g. y = 2x + 3 or (x-2)^2 + (y+1)^2 = 16)", "note": "a short note on what this expression shows"}
   ],
   "steps": [
-    {"title": "1-qadam nomi", "text": "qadam tushuntirishi", "formula": "formula yoki math expression"}
+    {"title": "step title", "text": "step explanation", "formula": "formula or math expression"}
   ],
-  "answer": "yakuniy qisqa javob",
-  "tip": "Desmosdan SAT paytida foydalanish bo'yicha bitta qisqa maslahat"
+  "answer": "the short final answer",
+  "tip": "one short tip on using Desmos during the SAT"
 }
-Ifodalarda albatta Desmos sintaksisidan foydalan (daraja uchun ^, ildiz uchun sqrt(), kasr uchun /). Qadamlar 2 tadan 4 tagacha, qisqa va aniq bo'lsin. Faqat to'g'ridan-to'g'ri JSON qaytar.
+Always use Desmos syntax in expressions (^ for powers, sqrt() for roots, / for fractions). Give 2 to 4 short, clear steps.
+Write every text value in Uzbek, in the new Latin alphabet (ö, ğ, ş, ç). Return the JSON only.
 PROMPT;
     }
 
