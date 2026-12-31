@@ -4,80 +4,114 @@
 ![PHP](https://img.shields.io/badge/PHP-8.3+-777BB4?style=flat-square&logo=php&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
 ![Claude](https://img.shields.io/badge/AI-Claude-D97757?style=flat-square&logo=anthropic&logoColor=white)
-![Version](https://img.shields.io/badge/version-2.1-blue?style=flat-square)
+![Desmos](https://img.shields.io/badge/Graphs-Desmos-2F8F46?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)
 
-**Desmos AI** is a web platform for preparing for the **Digital SAT Math** section. A student types a problem (or uploads a photo of it), and the AI tutor returns a step-by-step solution together with **live Desmos graphing expressions** that can be plotted right on the page. Around the tutor sits a full study system: a diagnostic test, a personal weekly roadmap, a topic practice bank, XP and streaks, a leaderboard and subscription plans with daily AI quotas.
+> 🎯 An AI tutor for the **Digital SAT Math** section that explains every problem step by step **and draws it on a live Desmos graph**.
 
-![Desmos AI home page](./screenshots/home.png)
+A student types a problem or uploads a photo of it. The AI tutor answers with short steps, a final answer, a Desmos tip and ready-to-plot expressions that appear on an embedded Desmos calculator. Around the tutor there is a full study system: a diagnostic test, a personal weekly roadmap, a topic practice bank, an AI chat, XP and streaks, a leaderboard, subscription plans with daily AI quotas and an admin panel.
+
+![Desmos AI landing page](./screenshots/home.png)
 
 ## 📑 Table of Contents
 
-- [Features](#-features)
-- [Screenshots](#-screenshots)
-- [How It Works](#-how-it-works)
-- [Roles and Plans](#-roles-and-plans)
-- [Getting Started](#️-getting-started)
-- [Configuration](#️-configuration)
-- [Project Structure](#-project-structure)
-- [Technologies Used](#-technologies-used)
-- [Contributing](#-contributing)
-- [License](#-license)
-- [Connect with Me](#-connect-with-me)
+- [✨ Features](#-features)
+- [📸 Screenshots](#-screenshots)
+- [🧭 How It Works](#-how-it-works)
+- [👥 Roles and Plans](#-roles-and-plans)
+- [🚀 Getting Started](#-getting-started)
+- [⚙️ Configuration](#️-configuration)
+- [🗂 Structure](#-structure)
+- [🛠 Tech Stack](#-tech-stack)
+- [🤝 Contributing](#-contributing)
+- [📄 License](#-license)
+- [📬 Connect with Me](#-connect-with-me)
 
-## 🚀 Features
+## ✨ Features
 
-- 🤖 **AI Desmos Tutor** — paste a problem or upload a PNG/JPG (up to 5 MB); get 2–4 clear steps and ready-to-plot Desmos expressions.
-- 📈 **Live Desmos graph** — the expressions from the answer are drawn in an embedded Desmos calculator.
-- 🎯 **Diagnostic test** — a short placement test estimates the current score and finds weak domains.
+- 🤖 **AI Desmos Tutor** — paste a problem or upload a PNG/JPG (up to 5 MB) and get clear steps, the final answer and a Desmos tip.
+- 📈 **Live Desmos graph** — expressions from the answer are plotted in an embedded Desmos calculator and can be saved to your history.
+- 🎯 **Diagnostic test** — a placement test estimates your current SAT Math score and shows weak domains.
 - 🗺️ **Personal roadmap** — a weekly plan with tickable tasks and monthly score milestones, built from the diagnostic result.
-- 📚 **Practice bank** — 7 SAT Math topics (Algebra, Advanced Math, Problem Solving & Data Analysis, Geometry, Trigonometry, Functions, Statistics).
+- 📚 **Practice bank** — 7 SAT Math topics with easy, medium and hard questions (multiple choice and free response).
 - 💬 **AI chat tutor** — ask about concepts, formulas or Desmos tricks in a normal conversation.
+- 🕘 **History** — every AI session and saved graph in one place.
 - 🏆 **Gamification** — XP, levels, daily streaks, achievements and a podium leaderboard.
-- 💳 **Plans and AI quotas** — Free and Premium plans; the free plan has a daily AI-solve limit.
+- 💳 **Plans and AI quotas** — Free and Premium plans; the Free plan has a daily AI limit.
 - 🔐 **Accounts** — email sign-up, password reset and **Sign in with Google**; roles and permissions via Spatie.
 - 🛠️ **Admin panel** — analytics, question bank, plans, reports, users, roles and a system status page.
-- 🌗 **Dark and light themes**, fully responsive layout.
-- 🛡️ **Rate limiting** — login, registration and AI routes are throttled.
+- 🌗 **Dark and light themes** and a fully responsive layout.
+- 🛡️ **Rate limiting** — login, registration, password reset and AI routes are throttled.
+- 🧪 **Offline mode** — a `mock` AI driver lets you try the whole app without any API key.
 
-## 👀 Screenshots
+## 📸 Screenshots
 
-| Student dashboard | AI Desmos Tutor |
+### 🎓 Student
+
+| Dashboard | AI Desmos Tutor |
 | :---: | :---: |
 | ![Dashboard](./screenshots/dashboard.png) | ![AI Tutor](./screenshots/ai-tutor.png) |
+| **Step-by-step solution with a Desmos graph** | **History and saved graphs** |
+| ![Tutor solution](./screenshots/tutor-solution.png) | ![History](./screenshots/history.png) |
+| **Diagnostic test** | **Diagnostic results** |
+| ![Diagnostic](./screenshots/diagnostic.png) | ![Diagnostic results](./screenshots/diagnostic-results.png) |
 | **Study roadmap** | **Practice bank** |
 | ![Roadmap](./screenshots/roadmap.png) | ![Practice bank](./screenshots/practice-bank.png) |
-| **Diagnostic test** | **AI chat tutor** |
-| ![Diagnostic](./screenshots/diagnostic.png) | ![Chat](./screenshots/chat.png) |
-| **Leaderboard** | **Admin analytics** |
-| ![Leaderboard](./screenshots/leaderboard.png) | ![Admin analytics](./screenshots/admin-analytics.png) |
-| **Admin question bank** | **Mobile** |
-| ![Question bank](./screenshots/admin-questions.png) | <img src="./screenshots/mobile-dashboard.png" alt="Mobile dashboard" width="260"> |
+| **Practice quiz** | **AI chat tutor** |
+| ![Practice quiz](./screenshots/practice-quiz.png) | ![Chat](./screenshots/chat.png) |
+| **Leaderboard** | **Plans and AI quota** |
+| ![Leaderboard](./screenshots/leaderboard.png) | ![Billing](./screenshots/billing.png) |
+| **Profile** | **Light theme** |
+| ![Profile](./screenshots/profile.png) | ![Light theme](./screenshots/dashboard-light.png) |
+
+### 🛠️ Admin
+
+| Analytics | Question bank |
+| :---: | :---: |
+| ![Admin analytics](./screenshots/admin-analytics.png) | ![Question bank](./screenshots/admin-questions.png) |
+| **Plans** | **Reports** |
+| ![Plans](./screenshots/admin-plans.png) | ![Reports](./screenshots/admin-reports.png) |
+| **Users** | **Roles and permissions** |
+| ![Users](./screenshots/admin-users.png) | ![Roles](./screenshots/admin-roles.png) |
+
+<p align="center"><b>System status</b><br><img src="./screenshots/admin-system-status.png" alt="System status" width="49%"></p>
+
+### 🔐 Sign in and sign up
+
+| Sign in | Sign up |
+| :---: | :---: |
+| ![Login](./screenshots/login.png) | ![Register](./screenshots/register.png) |
+
+### 📱 Mobile
+
+| Landing | Dashboard | AI Tutor |
+| :---: | :---: | :---: |
+| <img src="./screenshots/mobile-home.png" alt="Mobile landing" width="240"> | <img src="./screenshots/mobile-dashboard.png" alt="Mobile dashboard" width="240"> | <img src="./screenshots/mobile-tutor.png" alt="Mobile AI tutor" width="240"> |
 
 ## 🧭 How It Works
 
-1. **Sign up** with email or Google — every new account starts on the Free plan.
-2. **Take the diagnostic test.** The result gives a current score estimate and a breakdown by domain.
-3. **Get a roadmap.** Weak domains come first: each week has a focus topic and three tasks (theory review, a practice set, reviewing mistakes with the AI tutor). Monthly milestones step the score up to the goal.
-4. **Practise.** Solve questions from the practice bank to earn XP and keep the daily streak going.
-5. **Stuck? Ask the AI.** The tutor explains the solution step by step and shows it on a Desmos graph; the chat answers follow-up questions.
-6. **Track progress** on the dashboard and climb the leaderboard.
+1. 📝 **Sign up** with email or Google. Every new account starts on the Free plan.
+2. 🎯 **Take the diagnostic test.** You get a score estimate and a breakdown by domain.
+3. 🗺️ **Generate a roadmap.** Weak domains come first: each week has a focus topic and three tasks (theory review, a practice set, reviewing mistakes with the AI tutor). Monthly milestones step the score up to your goal.
+4. 📚 **Practise** in the practice bank to earn XP and keep the daily streak going.
+5. 🤖 **Stuck? Ask the AI.** The tutor explains the solution and draws it on a Desmos graph; the chat answers follow-up questions.
+6. 📊 **Track progress** on the dashboard and climb the leaderboard.
 
 ## 👥 Roles and Plans
 
 | Role | Access |
 | --- | --- |
-| **Student** | Dashboard, AI tutor, history, diagnostic, roadmap, practice bank, chat, leaderboard, plan and profile |
-| **Superadmin** | Everything above plus analytics, question bank, plans, reports, users, roles and system status |
+| 🎓 **Student** | Dashboard, AI tutor, history, diagnostic, roadmap, practice bank, chat, leaderboard, plan and profile |
+| 👑 **Superadmin** | Everything above plus analytics, question bank, plans, reports, users, roles and system status |
 
 | Plan | Price | AI tutor |
 | --- | --- | --- |
-| **Free** | $0 | 3 AI solves per day |
-| **Premium** | $19 / month | Unlimited AI tutoring |
+| 🆓 **Free** | $0 | 3 AI requests per day |
+| 💎 **Premium** | $19 / month | Unlimited AI tutoring |
 
-Plans, prices and limits are edited by the admin in **Admin → Plans**.
+The admin edits plans, prices and limits in **Admin → Plans**.
 
-## 🛠️ Getting Started
+## 🚀 Getting Started
 
 ### Requirements
 
@@ -93,7 +127,7 @@ git clone https://github.com/Iqbolshoh/project-desmos-ai.git
 cd project-desmos-ai
 ```
 
-### 2️⃣ Install and set up
+### 2️⃣ Install and configure
 
 ```bash
 composer install
@@ -101,7 +135,7 @@ cp .env.example .env
 php artisan key:generate
 ```
 
-Set your database in `.env` (or use SQLite), then create the tables with demo data:
+Set your database in `.env` (or use SQLite with `DB_CONNECTION=sqlite`). To try the app without an API key, set `AI_TUTOR_DRIVER=mock`. Then create the tables with demo data and build the assets:
 
 ```bash
 php artisan migrate --seed
@@ -127,7 +161,7 @@ Open <http://localhost:8000>.
 | Student | `student@vexa.uz` | `i2345678` |
 | Demo students | `talaba1@desmosai.test` … `talaba20@desmosai.test` | `i2345678` |
 
-> Change these passwords before you put the app on a public server.
+> ⚠️ Change these passwords before you put the app on a public server.
 
 ### 🧪 Tests
 
@@ -141,64 +175,72 @@ php artisan test
 | --- | --- |
 | `AI_TUTOR_DRIVER` | `claude` for real AI answers, `mock` for offline demo answers (no API key needed) |
 | `AI_TUTOR_MODEL` | Claude model id, default `claude-sonnet-5-6` |
-| `ANTHROPIC_API_KEY` | Your Claude API key (from the [Claude Console](https://platform.claude.com)) |
+| `ANTHROPIC_API_KEY` | Your Claude API key from the [Claude Console](https://platform.claude.com) |
 | `DESMOS_API_KEY` | Desmos API key for the embedded graphing calculator |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google OAuth app for "Sign in with Google" |
 | `GOOGLE_REDIRECT_URI` | Defaults to `${APP_URL}/auth/google/callback` |
 
-Tip: start with `AI_TUTOR_DRIVER=mock` to try the whole app without any API keys.
-
-## 📂 Project Structure
+## 🗂 Structure
 
 ```
 project-desmos-ai/
 ├── app/
-│   ├── Http/Controllers/      # Tutor, practice, diagnostic, roadmap, chat, admin…
-│   ├── Http/Middleware/       # EnsureAiQuota — daily AI limit per plan
+│   ├── Http/Controllers/      # Tutor, practice, diagnostic, roadmap, chat, billing, admin…
+│   ├── Http/Middleware/       # EnsureAiQuota: daily AI limit per plan
 │   ├── Models/                # User, Plan, Topic, Question, Roadmap, ChatThread…
 │   ├── Providers/             # AiTutorServiceProvider picks the claude / mock driver
 │   └── Services/
 │       ├── AiTutor/           # ClaudeAiTutorService, MockAiTutorService, DTOs
+│       ├── Gamification/      # XP, streaks and achievements
 │       └── Roadmap/           # RoadmapService builds the weekly and monthly plan
 ├── database/
 │   ├── migrations/
 │   └── seeders/               # Plans, roles, users, topics, questions, demo activity
-├── resources/views/           # Blade pages (Tailwind CSS 4)
-├── routes/web.php             # All routes, with throttling
+├── resources/
+│   ├── css/theme.css          # All colour tokens for the dark and light themes
+│   └── views/                 # Blade pages (Tailwind CSS 4)
+├── routes/web.php             # All routes, with rate limits
 ├── screenshots/               # Images used in this README
 └── tests/
 ```
 
-## 🖥 Technologies Used
+## 🛠 Tech Stack
 
 ![Laravel](https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)
 ![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![Alpine.js](https://img.shields.io/badge/Alpine.js-8BC0D0?style=for-the-badge&logo=alpinedotjs&logoColor=black)
 ![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
 ![Claude](https://img.shields.io/badge/Claude-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
 ![Desmos](https://img.shields.io/badge/Desmos-2F8F46?style=for-the-badge&logoColor=white)
 
+- **Backend:** Laravel 13, PHP 8.3, Spatie Laravel Permission, Google OAuth 2.0 over Laravel's HTTP client
+- **Frontend:** Blade, Tailwind CSS 4, Alpine.js, Lucide icons, Vite
+- **AI:** Claude Messages API (text and image input), with a mock driver for offline use
+- **Graphs:** Desmos Graphing Calculator API
+
 ## 🤝 Contributing
 
-Contributions are welcome! Some ideas:
+Contributions are welcome! A few ideas:
 
-- more practice questions for each topic;
-- a full-length timed SAT Math mock test;
-- Uzbek and Russian interface translations.
+- ➕ more practice questions for each topic;
+- ⏱️ a full-length timed SAT Math mock test;
+- 🌍 Uzbek and Russian interface translations;
+- 📈 progress charts over time on the dashboard.
 
 1. Fork the repository.
 2. Create a branch: `git checkout -b feature/my-idea`.
 3. Commit your changes: `git commit -m "Add my idea"`.
 4. Push the branch and open a pull request.
 
-## 📜 License
+## 📄 License
 
-This project is open-source and available under the [MIT License](./LICENSE).
+This project is open source under the [MIT License](./LICENSE).
 
 ## 📬 Connect with Me
 
-💬 I love meeting new people and discussing tech, business, and creative ideas. Let's connect! You can reach me on these platforms:
+💬 I love meeting new people and talking about tech, business and creative ideas. Let's connect!
 
 <div align="center">
 
