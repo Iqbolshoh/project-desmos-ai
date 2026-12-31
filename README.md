@@ -1,4 +1,4 @@
-# 📐 Desmos AI — SAT Math Tutor
+# 📐 Laravel Desmos Tutor — AI SAT Math Tutor
 
 ![Laravel](https://img.shields.io/badge/Laravel-13-FF2D20?style=flat-square&logo=laravel&logoColor=white)
 ![PHP](https://img.shields.io/badge/PHP-8.3+-777BB4?style=flat-square&logo=php&logoColor=white)
@@ -123,8 +123,8 @@ The admin edits plans, prices and limits in **Admin → Plans**.
 ### 1️⃣ Clone the repository
 
 ```bash
-git clone https://github.com/Iqbolshoh/project-desmos-ai.git
-cd project-desmos-ai
+git clone https://github.com/Iqbolshoh/laravel-desmos-tutor.git
+cd laravel-desmos-tutor
 ```
 
 ### 2️⃣ Install and configure
@@ -183,7 +183,7 @@ php artisan test
 ## 🗂 Structure
 
 ```
-project-desmos-ai/
+laravel-desmos-tutor/
 ├── app/
 │   ├── Http/Controllers/      # Tutor, practice, diagnostic, roadmap, chat, billing, admin…
 │   ├── Http/Middleware/       # EnsureAiQuota: daily AI limit per plan

@@ -1,6 +1,6 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "desmos-ai/desmos-ai",
+    "name": "iqbolshoh/laravel-desmos-tutor",
     "version": "2.1.0",
     "type": "project",
     "description": "Desmos AI — SAT Math Student Platform v2.1",
