@@ -42,11 +42,11 @@ class AuthController extends Controller
 
             return redirect()
                 ->route('dashboard.index')
-                ->with('success', 'Muvaffaqiyatli kirdingiz!');
+                ->with('success', 'Signed in successfully.');
         }
 
         return back()->withErrors([
-            'email' => 'Email yoki parol notöğri.',
+            'email' => 'The email or password is incorrect.',
         ])->onlyInput('email');
     }
 

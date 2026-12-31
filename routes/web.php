@@ -38,24 +38,26 @@ Route::middleware('throttle:60,1')->get('/', function () {
         : app(MarketingController::class)->landing();
 })->name('home');
 
-// Guest-only routes with rate limiting
+// Guest-only routes with rate limiting. Every inner throttle names its own
+// bucket (3rd argument); without it all limits share one counter per IP/user,
+// so simply browsing the guest pages used up the 5 login attempts.
 Route::middleware(['guest', 'throttle:60,1'])->group(function () {
     Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
-    Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
+    Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1,login');
 
     Route::get('/register', [RegisterController::class, 'showRegisterForm'])->name('register');
-    Route::post('/register', [RegisterController::class, 'register'])->middleware('throttle:5,1');
+    Route::post('/register', [RegisterController::class, 'register'])->middleware('throttle:5,1,register');
 
     Route::get('/forgot-password', [PasswordResetController::class, 'showForgotForm'])->name('password.request');
-    Route::post('/forgot-password', [PasswordResetController::class, 'sendResetLink'])->middleware('throttle:5,1')->name('password.email');
+    Route::post('/forgot-password', [PasswordResetController::class, 'sendResetLink'])->middleware('throttle:5,1,password-email')->name('password.email');
     Route::get('/reset-password/{token}', [PasswordResetController::class, 'showResetForm'])->name('password.reset');
-    Route::post('/reset-password', [PasswordResetController::class, 'reset'])->middleware('throttle:5,1')->name('password.update');
+    Route::post('/reset-password', [PasswordResetController::class, 'reset'])->middleware('throttle:5,1,password-reset')->name('password.update');
 
     // Google Sign-In — registers first-time visitors, signs in returning ones
     Route::get('/auth/google/redirect', [GoogleAuthController::class, 'redirect'])
-        ->middleware('throttle:10,1')->name('auth.google.redirect');
+        ->middleware('throttle:10,1,google-redirect')->name('auth.google.redirect');
     Route::get('/auth/google/callback', [GoogleAuthController::class, 'callback'])
-        ->middleware('throttle:10,1')->name('auth.google.callback');
+        ->middleware('throttle:10,1,google-callback')->name('auth.google.callback');
 });
 
 // Authenticated routes with general rate limiting
@@ -75,7 +77,7 @@ Route::middleware(['auth', 'throttle:60,1'])->group(function () {
     // AI Tutor & Solver — solving is metered against the user's plan
     Route::get('/tutor', [TutorController::class, 'index'])->name('tutor.index');
     Route::post('/tutor/solve', [TutorController::class, 'solve'])
-        ->middleware(['throttle:15,1', 'ai.quota'])->name('tutor.solve');
+        ->middleware(['throttle:15,1,tutor-solve', 'ai.quota'])->name('tutor.solve');
     Route::get('/tutor/{session}', [TutorController::class, 'show'])->name('tutor.show');
 
     // History
@@ -85,7 +87,7 @@ Route::middleware(['auth', 'throttle:60,1'])->group(function () {
     // Diagnostic Test
     Route::get('/diagnostic', [DiagnosticController::class, 'start'])->name('diagnostic.start');
     Route::get('/diagnostic/show', [DiagnosticController::class, 'show'])->name('diagnostic.show');
-    Route::post('/diagnostic/submit', [DiagnosticController::class, 'submit'])->middleware('throttle:10,1')->name('diagnostic.submit');
+    Route::post('/diagnostic/submit', [DiagnosticController::class, 'submit'])->middleware('throttle:10,1,diagnostic-submit')->name('diagnostic.submit');
     Route::get('/diagnostic/results/{result}', [DiagnosticController::class, 'results'])->name('diagnostic.results');
 
     // SAT Roadmap
@@ -97,12 +99,12 @@ Route::middleware(['auth', 'throttle:60,1'])->group(function () {
     Route::get('/practice', [PracticeController::class, 'index'])->name('practice.index');
     Route::get('/practice/{topic:slug}', [PracticeController::class, 'topic'])->name('practice.topic');
     Route::get('/practice/{topic:slug}/quiz', [PracticeController::class, 'quiz'])->name('practice.quiz');
-    Route::post('/practice/{question}/submit', [PracticeController::class, 'submit'])->middleware('throttle:30,1')->name('practice.submit');
+    Route::post('/practice/{question}/submit', [PracticeController::class, 'submit'])->middleware('throttle:30,1,practice-submit')->name('practice.submit');
 
     // AI Chat Tutor
     Route::get('/chat', [ChatController::class, 'index'])->name('chat.index');
     Route::post('/chat/{thread}/send', [ChatController::class, 'send'])
-        ->middleware(['throttle:20,1', 'ai.quota'])->name('chat.send');
+        ->middleware(['throttle:20,1,chat-send', 'ai.quota'])->name('chat.send');
 
     // Leaderboard
     Route::get('/leaderboard', [LeaderboardController::class, 'index'])->name('leaderboard.index');

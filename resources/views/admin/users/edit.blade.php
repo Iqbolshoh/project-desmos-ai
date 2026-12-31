@@ -33,7 +33,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                 <div>
                     <label for="name" class="block text-sm font-semibold text-[var(--text-secondary)] mb-2">
-                        To'liq ism <span class="text-[var(--accent)]">*</span>
+                        Full name <span class="text-[var(--accent)]">*</span>
                     </label>
                     <input type="text" id="name" name="name" value="{{ old('name', $user->name) }}"
                            class="input @error('name') border-[var(--accent)] @enderror"
@@ -47,7 +47,7 @@
 
                 <div>
                     <label for="email" class="block text-sm font-semibold text-[var(--text-secondary)] mb-2">
-                        Email manzil <span class="text-[var(--accent)]">*</span>
+                        Email address <span class="text-[var(--accent)]">*</span>
                     </label>
                     <input type="email" id="email" name="email" value="{{ old('email', $user->email) }}"
                            class="input @error('email') border-[var(--accent)] @enderror"
