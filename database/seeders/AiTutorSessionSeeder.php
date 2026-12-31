@@ -17,20 +17,20 @@ class AiTutorSessionSeeder extends Seeder
             AiTutorSession::create([
                 'user_id' => $user->id,
                 'input_type' => 'text',
-                'input_text' => 'Kvadrat tenglamani yeching: x^2 - 4 = 0',
+                'input_text' => 'Kvadrat tenglamani yeçing: x^2 - 4 = 0',
                 'ai_response' => [
                     'finalAnswer' => 'x = 2 yoki x = -2',
                     'explanation' => 'To solve the equation, take the square root of both sides.',
                     'steps' => [
                         [
                             'stepNumber' => 1,
-                            'title' => 'Tenglamani standart ko\'rinishga keltirish',
-                            'explanation' => '4 ni o\'ng tomonga o\'tkazamiz.',
+                            'title' => 'Tenglamani standart körinişga keltiriş',
+                            'explanation' => '4 ni öng tomonga ötkazamiz.',
                             'mathExpression' => 'x^2 = 4',
                         ],
                         [
                             'stepNumber' => 2,
-                            'title' => 'Ildiz olish',
+                            'title' => 'Ildiz oliş',
                             'explanation' => 'Ikkala tomondan kvadrat ildiz olamiz.',
                             'mathExpression' => 'x = \pm 2',
                         ],

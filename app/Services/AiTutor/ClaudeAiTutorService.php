@@ -136,7 +136,7 @@ class ClaudeAiTutorService implements AiTutorServiceInterface
             Log::error('Claude Chat Error: '.$e->getMessage());
         }
 
-        return "Kechirasiz, xatolik yuz berdi. Qayta urinib ko'ring.";
+        return "Keçirasiz, xatolik yuz berdi. Qayta urinib köring.";
     }
 
     protected function buildPrompt(string $text, bool $hasImage): string

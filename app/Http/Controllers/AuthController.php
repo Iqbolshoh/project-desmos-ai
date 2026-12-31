@@ -46,7 +46,7 @@ class AuthController extends Controller
         }
 
         return back()->withErrors([
-            'email' => 'Email yoki parol noto\'g\'ri.',
+            'email' => 'Email yoki parol notöğri.',
         ])->onlyInput('email');
     }
 
