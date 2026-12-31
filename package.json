@@ -1,6 +1,6 @@
 {
     "$schema": "https://www.schemastore.org/package.json",
-    "name": "desmos-ai",
+    "name": "laravel-desmos-tutor",
     "version": "2.1.0",
     "private": true,
     "type": "module",
