@@ -44,6 +44,6 @@ class UserSeeder extends Seeder
             ]);
         }
 
-        $this->command?->info('✓ 20 ta talaba va ularning profillari yaratildi.');
+        $this->command?->info('✓ 20 demo students and their profiles seeded.');
     }
 }
