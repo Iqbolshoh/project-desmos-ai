@@ -33,7 +33,7 @@ class TutorController extends Controller
             $imagePath = $request->file('image')->store('tutor_images', 'public');
         }
 
-        $queryText = $request->input('query') ?: 'Rasmda berilgan masalani aniqla va yech.';
+        $queryText = $request->input('query') ?: 'Rasmda berilgan masalani aniqla va yeç.';
         $dto = new SolveRequestDTO($queryText, $imagePath);
         $response = $this->tutorService->solve($dto);
 

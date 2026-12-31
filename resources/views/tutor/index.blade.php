@@ -50,16 +50,16 @@
             <div class="space-y-2">
                 <span class="text-xs font-mono text-[var(--text-muted)]">Sample problems (click one):</span>
                 <div class="flex flex-wrap gap-2">
-                    <button type="button" class="sample-chip text-xs bg-black/40 border border-[var(--border-strong)] hover:border-[var(--teal)] hover:text-[var(--teal)] text-[var(--text-secondary)] px-3 py-1.5 rounded-xl transition-all" data-prompt="2x + 5 = 17 tenglamani yeching">
+                    <button type="button" class="sample-chip text-xs bg-black/40 border border-[var(--border-strong)] hover:border-[var(--teal)] hover:text-[var(--teal)] text-[var(--text-secondary)] px-3 py-1.5 rounded-xl transition-all" data-prompt="2x + 5 = 17 tenglamani yeçing">
                         2x + 5 = 17
                     </button>
-                    <button type="button" class="sample-chip text-xs bg-black/40 border border-[var(--border-strong)] hover:border-[var(--teal)] hover:text-[var(--teal)] text-[var(--text-secondary)] px-3 py-1.5 rounded-xl transition-all" data-prompt="y = x^2 - 4x + 3 parabolasining cho'qqisini toping">
+                    <button type="button" class="sample-chip text-xs bg-black/40 border border-[var(--border-strong)] hover:border-[var(--teal)] hover:text-[var(--teal)] text-[var(--text-secondary)] px-3 py-1.5 rounded-xl transition-all" data-prompt="y = x^2 - 4x + 3 parabolasining çöqqisini toping">
                         y = x² - 4x + 3
                     </button>
-                    <button type="button" class="sample-chip text-xs bg-black/40 border border-[var(--border-strong)] hover:border-[var(--teal)] hover:text-[var(--teal)] text-[var(--text-secondary)] px-3 py-1.5 rounded-xl transition-all" data-prompt="2x + y = 7 va x - y = 2 tenglamalar sistemasini yeching">
+                    <button type="button" class="sample-chip text-xs bg-black/40 border border-[var(--border-strong)] hover:border-[var(--teal)] hover:text-[var(--teal)] text-[var(--text-secondary)] px-3 py-1.5 rounded-xl transition-all" data-prompt="2x + y = 7 va x - y = 2 tenglamalar sistemasini yeçing">
                         System of equations
                     </button>
-                    <button type="button" class="sample-chip text-xs bg-black/40 border border-[var(--border-strong)] hover:border-[var(--teal)] hover:text-[var(--teal)] text-[var(--text-secondary)] px-3 py-1.5 rounded-xl transition-all" data-prompt="y = 2^x + 1 ko'rsatkichli funksiyaning grafigini aniqlang">
+                    <button type="button" class="sample-chip text-xs bg-black/40 border border-[var(--border-strong)] hover:border-[var(--teal)] hover:text-[var(--teal)] text-[var(--text-secondary)] px-3 py-1.5 rounded-xl transition-all" data-prompt="y = 2^x + 1 körsatkiçli funksiyaning grafigini aniqlang">
                         y = 2ˣ + 1
                     </button>
                 </div>
